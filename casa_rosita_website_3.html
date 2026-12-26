@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa Rosita — Jesús Pobre, Alicante | Website, Plattegrond &amp; Live GSM-Beheer</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-warm: #f4ede2;
+      --ink: #231b15;
+      --muted: #66584d;
+      --rose: #b54895;
+      --rose-light: #c78bb4;
+      --rose-soft: #f9eef6;
+      --terracotta: #b84a27;
+      --terracotta-dark: #8f3519;
+      --vrij-bg: #e7f6ec;
+      --vrij-border: #2e8b57;
+      --vrij-text: #1b5e38;
+      --gereserveerd-bg: #fdeaea;
+      --gereserveerd-border: #c92a2a;
+      --gereserveerd-text: #9e1919;
+      --bezet-bg: #fff4e5;
+      --bezet-border: #d97706;
+      --bezet-text: #92400e;
+      --border: #e4d8c8;
+      --shadow: 0 10px 28px rgba(35, 27, 21, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(250, 246, 240, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+    nav a:hover { background: var(--surface-warm); color: var(--rose); }
+    .nav-cta {
+      background: var(--rose);
+      color: #fff !important;
+    }
+    .nav-cta:hover { background: #963679; }
+
+    .hero {
+      max-width: 1240px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.25rem;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #2b1d17 0%, #5c2b48 58%, #8f3519 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 2.3rem 2rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 0.9rem;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 3.8vw, 2.9rem);
+      line-height: 1.15;
+      margin-bottom: 0.8rem;
+    }
+    .hero p {
+      color: rgba(255,255,255,0.92);
+      max-width: 58ch;
+      margin-bottom: 1.35rem;
+    }
+    .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.68rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s;
+    }
+    .btn-white { background: #fff; color: #5c2b48; }
+    .btn-white:hover { background: var(--surface-warm); }
+    .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.45); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+
+    .hero-box {
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 18px;
+      padding: 1.35rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .hero-stat {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px dashed rgba(255,255,255,0.22);
+      font-size: 0.9rem;
+    }
+    .hero-stat:last-child { border-bottom: none; padding-bottom: 0; }
+    .hero-stat strong { color: #ffd4f2; }
+
+    section {
+      max-width: 1240px;
+      margin: 3rem auto;
+      padding: 0 1.25rem;
+    }
+    .sec-head {
+      margin-bottom: 1.3rem;
+    }
+    .sec-head h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+    .sec-head p { color: var(--muted); max-width: 68ch; font-size: 0.95rem; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: 0 4px 14px rgba(35,27,21,0.04);
+    }
+    .card h3 { color: var(--rose); margin-bottom: 0.5rem; font-size: 1.05rem; }
+    .card p, .card li { font-size: 0.9rem; color: var(--muted); }
+    .card ul { padding-left: 1.15rem; }
+
+    .status-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .legend { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+    }
+    .chip-vrij { background: var(--vrij-bg); color: var(--vrij-text); border-color: var(--vrij-border); }
+    .chip-gereserveerd { background: var(--gereserveerd-bg); color: var(--gereserveerd-text); border-color: var(--gereserveerd-border); }
+    .chip-bezet { background: var(--bezet-bg); color: var(--bezet-text); border-color: var(--bezet-border); }
+
+    .floor-workspace {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    .architect-plan {
+      background: #ffffff;
+      border: 2px solid #2b2623;
+      border-radius: 18px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .plan-dim-top {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+    .plan-outer {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      align-items: stretch;
+    }
+    .room-canvas {
+      position: relative;
+      background: #fcfaf7;
+      border: 3px solid #231f1d;
+      border-radius: 10px;
+      min-height: 455px;
+      display: grid;
+      grid-template-columns: 23% 1fr;
+      grid-template-rows: 1fr 115px;
+      overflow: hidden;
+    }
+
+    .zone-kitchen {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      border-right: 2px solid #231f1d;
+      background: #f5f2ed;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: #4a433e;
+    }
+    .kitchen-tag {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: center;
+      background: #e6e0d8;
+      padding: 0.25rem;
+      border-radius: 6px;
+    }
+    .kitchen-fixture {
+      border: 1.5px solid #6b625b;
+      border-radius: 6px;
+      padding: 0.35rem;
+      text-align: center;
+      background: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .zone-dining {
+      grid-column: 2;
+      grid-row: 1;
+      position: relative;
+      padding: 0.8rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tables-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .round-table-node {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .round-table-node:hover { transform: scale(1.03); }
+
+    .r-chair {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid #3c3530;
+      background: #eee8e0;
+    }
+    .r-chair.c-tl { top: 6px; left: 10px; }
+    .r-chair.c-tr { top: 6px; right: 10px; }
+    .r-chair.c-bl { bottom: 6px; left: 10px; }
+    .r-chair.c-br { bottom: 6px; right: 10px; }
+
+    .r-table-disc {
+      position: relative;
+      z-index: 2;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2.5px solid #231f1d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.15;
+      overflow: hidden;
+    }
+
+    .zone-bar-row {
+      grid-column: 2;
+      grid-row: 2;
+      border-top: 2px solid #231f1d;
+      border-right: 2px solid #231f1d;
+      background: #faf7f3;
+      padding: 0.45rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bar-stools {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .room-canvas .bar-stool-btn {
+      width: 56px;
+      height: 46px;
+      border-radius: 8px;
+      border: 2px solid #231f1d;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s, background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .room-canvas .bar-stool-btn:hover { transform: translateY(-1px); }
+    .bar-counter-line {
+      height: 10px;
+      background: #d8cfc3;
+      border: 1.5px solid #574e47;
+      border-radius: 4px;
+      margin-top: 0.25rem;
+    }
+
+    .zone-wc {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 24%;
+      height: 115px;
+      border-top: 2px solid #231f1d;
+      border-left: 2px solid #231f1d;
+      background: #f2efea;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #4a433e;
+      text-align: center;
+      padding: 0.3rem;
+    }
+
+    .round-table-node.st-vrij .r-table-disc,
+    .room-canvas .bar-stool-btn.st-vrij {
+      background-color: var(--vrij-bg);
+      border-color: var(--vrij-border);
+      color: var(--vrij-text);
+    }
+    .round-table-node.st-vrij .r-chair {
+      background-color: #b7e4c7;
+      border-color: var(--vrij-border);
+    }
+
+    .round-table-node.st-gereserveerd .r-table-disc,
+    .room-canvas .bar-stool-btn.st-gereserveerd {
+      background-color: var(--gereserveerd-bg);
+      border-color: var(--gereserveerd-border);
+      color: var(--gereserveerd-text);
+    }
+    .round-table-node.st-gereserveerd .r-chair {
+      background-color: #ffa8a8;
+      border-color: var(--gereserveerd-border);
+    }
+    .round-table-node.st-gereserveerd .r-table-disc::after,
+    .room-canvas .bar-stool-btn.st-gereserveerd::after {
+      content: "";
+      position: absolute;
+      width: 145%;
+      height: 2.5px;
+      background-color: var(--gereserveerd-border);
+      transform: rotate(-32deg);
+      pointer-events: none;
+    }
+    .round-table-node.st-gereserveerd .r-table-disc span,
+    .room-canvas .bar-stool-btn.st-gereserveerd span {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--gereserveerd-border);
+      position: relative;
+      z-index: 2;
+    }
+
+    .round-table-node.st-bezet .r-table-disc,
+    .room-canvas .bar-stool-btn.st-bezet {
+      background-color: var(--bezet-bg);
+      border-color: var(--bezet-border);
+      color: var(--bezet-text);
+    }
+    .round-table-node.st-bezet .r-chair {
+      background-color: #ffd8a8;
+      border-color: var(--bezet-border);
+    }
+
+    .selected-ring {
+      outline: 3px solid var(--rose);
+      outline-offset: 2px;
+      border-radius: 14px;
+    }
+
+    .plan-dim-right {
+      writing-mode: vertical-rl;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding-left: 0.25rem;
+    }
+
+    .side-panels { display: grid; gap: 1.25rem; }
+
+    .gsm-frame {
+      background: #1c1816;
+      color: #fff;
+      border-radius: 26px;
+      padding: 0.9rem;
+      border: 4px solid #37302c;
+      box-shadow: var(--shadow);
+    }
+    .gsm-inner {
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 1rem;
+    }
+    .form-row { margin-bottom: 0.7rem; }
+    .form-row label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .form-row input, .form-row select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.9rem;
+    }
+    .gsm-status-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      margin: 0.65rem 0;
+    }
+    .btn-vrij { background: var(--vrij-bg); color: var(--vrij-text); border: 1.5px solid var(--vrij-border); }
+    .btn-res { background: var(--gereserveerd-bg); color: var(--gereserveerd-text); border: 1.5px solid var(--gereserveerd-border); }
+    .btn-bez { background: var(--bezet-bg); color: var(--bezet-text); border: 1.5px solid var(--bezet-border); }
+
+    .gsm-list {
+      max-height: 210px;
+      overflow-y: auto;
+      display: grid;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .gsm-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.45rem 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+    }
+
+    .menu-filter-bar {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .f-btn {
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .f-btn.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+    .menu-group { margin-bottom: 2rem; }
+    .menu-group h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      color: var(--rose);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.3rem;
+      margin-bottom: 0.85rem;
+    }
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 0.7rem;
+    }
+    .dish-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .dish-name { font-weight: 700; font-size: 0.92rem; }
+    .dish-desc { font-size: 0.81rem; color: var(--muted); }
+    .dish-price { font-weight: 700; color: var(--terracotta-dark); white-space: nowrap; font-size: 0.9rem; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .gallery-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .gallery-visual {
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-body { padding: 0.85rem 1rem; }
+    .gallery-body strong { display: block; font-size: 0.95rem; }
+    .gallery-body span { font-size: 0.82rem; color: var(--muted); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1rem;
+    }
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+    .stars { color: #d97706; font-weight: 700; }
+
+    footer {
+      background: #231b15;
+      color: rgba(255,255,255,0.85);
+      padding: 2.2rem 1.25rem;
+      margin-top: 3.5rem;
+    }
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    footer h4 { color: #ffd4f2; margin-bottom: 0.5rem; }
+    footer p { font-size: 0.88rem; color: rgba(255,255,255,0.78); }
+
+    .toast {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      background: #231b15;
+      color: #fff;
+      padding: 0.75rem 1.1rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s;
+      z-index: 300;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero-card, .floor-workspace { grid-template-columns: 1fr; }
+      .room-canvas { grid-template-columns: 1fr; grid-template-rows: auto auto auto; min-height: auto; }
+      .zone-kitchen { grid-column: 1; grid-row: 1; border-right: none; border-bottom: 2px solid #231f1d; flex-direction: row; flex-wrap: wrap; }
+      .zone-dining { grid-column: 1; grid-row: 2; }
+      .zone-bar-row { grid-column: 1; grid-row: 3; border-right: none; }
+      .zone-wc { position: static; width: 100%; height: auto; margin-top: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#top" aria-label="Casa Rosita Home">
+      <svg height="48" viewBox="0 0 265 115" style="display:block;">
+        <g fill="#b54895">
+          <path d="M44 10 C31 10 23 20 23 31 C23 41 31 47 38 51 C30 50 24 44 23 36 C21 46 28 55 41 55 C53 55 61 46 61 34 C61 21 53 10 44 10 Z
+                   M43 16 C49 16 54 22 54 30 C54 36 49 40 43 40 C38 40 35 36 35 32 C35 28 38 25 42 25 C45 25 47 27 47 30 C47 32 45 34 43 34 C41 34 40 33 40 31 C40 30 41 29 42 29
+                   C39 27 37 29 37 32 C37 36 40 38 44 38 C50 38 52 34 52 29 C52 22 48 18 43 18 Z"/>
+          <path d="M41 55 C39 67 36 79 39 92 C40 97 42 101 43 105 C42 98 41 90 42 81 C43 72 44 63 43 55 Z"/>
+          <polygon points="38,65 34,63 38,68"/>
+          <polygon points="43,75 47,73 43,78"/>
+          <polygon points="37,84 33,83 37,87"/>
+          <path d="M42 74 C51 67 62 65 73 66 C63 70 53 74 42 77 Z"/>
+        </g>
+        <text x="82" y="54" fill="#c78bb4" font-family="Georgia, 'Times New Roman', serif" font-size="33" letter-spacing="5" font-weight="400">CASA</text>
+        <text x="80" y="96" fill="#b54895" font-family="Georgia, 'Times New Roman', serif" font-size="47" letter-spacing="2" font-weight="500">ROSITA</text>
+      </svg>
+    </a>
+    <nav>
+      <a href="#info">Info</a>
+      <a href="#plattegrond">Plattegrond &amp; Reserveren</a>
+      <a href="#menu">Menu</a>
+      <a href="#fotos">Foto's</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#plattegrond" class="nav-cta">Reserveer 1 uur</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-card">
+    <div>
+      <div class="pill">Solete Repsol · Jesús Pobre (Alicante)</div>
+      <h1>Casa Rosita · Streekkeuken &amp; Live Plattegrond</h1>
+      <p>
+        Traditioneel familie-restaurant aan Carrer Major 3 in Jesús Pobre. Reserveer direct een tafel
+        voor het <strong>komende uur</strong> of beheer live via de GSM-console welke plekken
+        <strong>Vrij</strong> (groen), <strong>Gereserveerd</strong> (rood met streep door) of <strong>Bezet</strong> (geel/amber) zijn.
+      </p>
+      <div class="btn-row">
+        <a href="#plattegrond" class="btn btn-white">Naar plattegrond &amp; reserveren</a>
+        <a href="#menu" class="btn btn-ghost">Volledige menukaart</a>
+      </div>
+    </div>
+    <div class="hero-box">
+      <div class="hero-stat"><span>Adres</span><strong>Carrer Major, 3 · Jesús Pobre</strong></div>
+      <div class="hero-stat"><span>Beoordeling</span><strong>4,5 ★ (1.130 reviews)</strong></div>
+      <div class="hero-stat"><span>Prijsindicatie</span><strong>€ 20–30 · Menu del día ~€ 13</strong></div>
+      <div class="hero-stat"><span>Sluitingsdag</span><strong>Doorgaans woensdag</strong></div>
+    </div>
+  </div>
+</div>
+
+<section id="info">
+  <div class="sec-head">
+    <h2>Praktische informatie</h2>
+    <p>Gegevens van Casa Rosita in Jesús Pobre (provincie Alicante, bij Dénia).</p>
+  </div>
+  <div class="info-grid">
+    <div class="card">
+      <h3>Adres &amp; Contact</h3>
+      <p><strong>Adres:</strong> Carrer Major / Calle Mayor, 3, 03749 Jesús Pobre, Alicante (Spanje)</p>
+      <p><strong>Telefoon:</strong> +34 722 33 07 26 / 965 75 64 08</p>
+      <p><strong>WhatsApp:</strong> 636 773 992</p>
+    </div>
+    <div class="card">
+      <h3>Openingstijden</h3>
+      <p><strong>Ma, Di, Zo:</strong> 09:00 – 17:00</p>
+      <p><strong>Do, Vr, Za:</strong> 09:00 – 00:00</p>
+      <p><strong>Woensdag:</strong> Doorgaans gesloten (check vooraf bij drukte of feestdagen)</p>
+    </div>
+    <div class="card">
+      <h3>Aanbod &amp; Dieet</h3>
+      <ul>
+        <li>Esmorzars / bocadillos, tapas, cocas &amp; paella's op bestelling</li>
+        <li>Zitplaatsen buiten, open haard en privé-eetzaal</li>
+        <li>Vegetarische, veganistische en glutenvrije opties</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="plattegrond">
+  <div class="sec-head">
+    <h2>Werkelijke Plattegrond, Reserveren (1 uur) &amp; GSM-Beheer</h2>
+    <p>
+      Gebaseerd op de plattegrond (800 × 500): keuken links, <strong>5 ronde tafels van 4 stoelen</strong> in de zaal,
+      <strong>5 barkrukken</strong> aan de toog en het sanitair rechtsonder. <strong>Vrij</strong> is groen,
+      <strong>Gereserveerd</strong> is rood met een streep erdoor en <strong>Bezet</strong> is geel/amber.
+    </p>
+  </div>
+
+  <div class="status-bar">
+    <div class="legend" id="liveSummaryChips"></div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button class="btn" style="background:#fff; border:1px solid var(--border); padding:0.45rem 0.85rem; font-size:0.84rem;" onclick="resetAllFree()">Alles op Vrij</button>
+    </div>
+  </div>
+
+  <div class="floor-workspace">
+    <div class="architect-plan">
+      <div class="plan-dim-top">800</div>
+      <div class="plan-outer">
+        <div class="room-canvas" id="roomCanvas">
+          <div class="zone-kitchen">
+            <div class="kitchen-tag">Keuken</div>
+            <div class="kitchen-fixture">Spoelbak</div>
+            <div class="kitchen-fixture">Kookplaat</div>
+          </div>
+
+          <div class="zone-dining" id="diningTablesZone"></div>
+
+          <div class="zone-bar-row">
+            <div style="font-size:0.7rem; font-weight:700; color:var(--muted);">Toog (5 barkrukken)</div>
+            <div class="bar-stools" id="barStoolsZone"></div>
+            <div class="bar-counter-line"></div>
+          </div>
+
+          <div class="zone-wc">
+            <span>WC</span>
+            <span style="font-size:0.65rem; font-weight:500;">150</span>
+          </div>
+        </div>
+
+        <div class="plan-dim-right">
+          <span>350</span>
+          <span>500</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-panels">
+      <div class="card">
+        <h3>Tafel reserveren voor het komende uur</h3>
+        <p style="margin-bottom:0.75rem;">
+          Kies een vrije tafel of barkruk en reserveer direct voor <strong>1 uur</strong> (tot het exacte eindtijdstip). De plek wordt rood en doorgestreept op de plattegrond.
+        </p>
+        <div class="form-row">
+          <label for="guestReserveSelect">Beschikbare plek</label>
+          <select id="guestReserveSelect"></select>
+        </div>
+        <div class="form-row">
+          <label for="guestNameInput">Jouw naam</label>
+          <input type="text" id="guestNameInput" placeholder="Bijv. Sofie · 3 personen" />
+        </div>
+        <button class="btn" style="width:100%; background:var(--gereserveerd-border); color:#fff;" onclick="reserveForOneHour()">
+          Reserveer voor komende 1 uur
+        </button>
+      </div>
+
+      <div class="gsm-frame" aria-label="GSM Beheerapp Eigenaar Casa Rosita">
+        <div class="gsm-inner">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+            <div>
+              <strong style="font-size:0.98rem;">GSM Eigenaar · Casa Rosita</strong>
+              <div style="font-size:0.74rem; color:var(--muted);">Zet live Vrij, Gereserveerd of Bezet</div>
+            </div>
+            <span class="chip chip-vrij" style="padding:0.2rem 0.6rem; font-size:0.72rem;">LIVE</span>
+          </div>
+
+          <div class="form-row">
+            <label for="gsmSelect">Selecteer tafel of barkruk</label>
+            <select id="gsmSelect" onchange="selectSpot(this.value)"></select>
+          </div>
+
+          <div class="form-row">
+            <label for="gsmNoteInput">Notitie / gastnaam</label>
+            <input type="text" id="gsmNoteInput" placeholder="Bijv. Familie Peeters" />
+          </div>
+
+          <div class="gsm-status-btns">
+            <button class="btn btn-vrij" style="padding:0.5rem 0.35rem; font-size:0.8rem;" onclick="ownerSetStatus('vrij')">Vrij</button>
+            <button class="btn btn-res" style="padding:0.5rem 0.35rem; font-size:0.8rem;" onclick="ownerSetStatus('gereserveerd')">Gereserveerd</button>
+            <button class="btn btn-bez" style="padding:0.5rem 0.35rem; font-size:0.8rem;" onclick="ownerSetStatus('bezet')">Bezet</button>
+          </div>
+
+          <div class="gsm-list" id="gsmSpotList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="sec-head">
+    <h2>Menu (Volledig uitgeschreven)</h2>
+    <p>Alle gerechten en prijzen uit de menukaart van Casa Rosita volledig uitgeschreven per categorie.</p>
+  </div>
+
+  <div class="menu-filter-bar" id="menuFilterBar">
+    <button class="f-btn active" onclick="setMenuFilter('all', this)">Alles</button>
+    <button class="f-btn" onclick="setMenuFilter('tapas', this)">Tapas &amp; Entries</button>
+    <button class="f-btn" onclick="setMenuFilter('ensaladas', this)">Ensaladas</button>
+    <button class="f-btn" onclick="setMenuFilter('carnes_pescados', this)">Grill, Vis &amp; Meer</button>
+    <button class="f-btn" onclick="setMenuFilter('arroz_paella', this)">Arroces &amp; Paellas</button>
+    <button class="f-btn" onclick="setMenuFilter('peques', this)">Para los Más Peques</button>
+    <button class="f-btn" onclick="setMenuFilter('postres', this)">Postres</button>
+  </div>
+
+  <div id="fullMenuOutput"></div>
+</section>
+
+<section id="fotos">
+  <div class="sec-head">
+    <h2>Logo &amp; Foto's van Gerechten</h2>
+    <p>Het officiële logo met roos van Casa Rosita en foto's van paella, cocas, tapas en nagerechten.</p>
+  </div>
+
+  <div class="card" style="margin-bottom:1.15rem; display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap;">
+    <svg height="70" viewBox="0 0 265 115" aria-label="Logo Casa Rosita">
+      <g fill="#b54895">
+        <path d="M44 10 C31 10 23 20 23 31 C23 41 31 47 38 51 C30 50 24 44 23 36 C21 46 28 55 41 55 C53 55 61 46 61 34 C61 21 53 10 44 10 Z
+                 M43 16 C49 16 54 22 54 30 C54 36 49 40 43 40 C38 40 35 36 35 32 C35 28 38 25 42 25 C45 25 47 27 47 30 C47 32 45 34 43 34 C41 34 40 33 40 31 C40 30 41 29 42 29
+                 C39 27 37 29 37 32 C37 36 40 38 44 38 C50 38 52 34 52 29 C52 22 48 18 43 18 Z"/>
+        <path d="M41 55 C39 67 36 79 39 92 C40 97 42 101 43 105 C42 98 41 90 42 81 C43 72 44 63 43 55 Z"/>
+        <polygon points="38,65 34,63 38,68"/>
+        <polygon points="43,75 47,73 43,78"/>
+        <polygon points="37,84 33,83 37,87"/>
+        <path d="M42 74 C51 67 62 65 73 66 C63 70 53 74 42 77 Z"/>
+      </g>
+      <text x="82" y="54" fill="#c78bb4" font-family="Georgia, 'Times New Roman', serif" font-size="33" letter-spacing="5" font-weight="400">CASA</text>
+      <text x="80" y="96" fill="#b54895" font-family="Georgia, 'Times New Roman', serif" font-size="47" letter-spacing="2" font-weight="500">ROSITA</text>
+    </svg>
+    <div>
+      <h3 style="margin-bottom:0.2rem;">Logo Casa Rosita</h3>
+      <p style="margin:0;">Officiële huisstijl met roze roos en typografie CASA ROSITA.</p>
+    </div>
+  </div>
+
+  <div class="gallery-grid" id="photoGalleryGrid"></div>
+</section>
+
+<section id="reviews">
+  <div class="sec-head">
+    <h2>Reviews (4,5 ★ · 1.130 beoordelingen)</h2>
+    <p>Recensies uit de ontvangen reviews van bezoekers van Casa Rosita.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div>
+        <div class="stars">★★★★☆</div>
+        <p style="margin-top:0.45rem; font-size:0.9rem;">“Heerlijk gegeten. Prima menu del dia. Efficiente bediening. Heel Spaans en weinig toeristen. Lastig parkeren.”</p>
+      </div>
+      <div><strong>Hans Maes</strong><div style="font-size:0.78rem; color:var(--muted);">Lunch · € 10–20 · 2 maanden geleden</div></div>
+    </div>
+    <div class="review-card">
+      <div>
+        <div class="stars">★★★★★</div>
+        <p style="margin-top:0.45rem; font-size:0.9rem;">“Heerlijk dorps restaurant met heerlijk menu del dia voor een geweldige prijs. Eten: 5/5 · Service: 5/5 · Sfeer: 5/5.”</p>
+      </div>
+      <div><strong>Gerbrand Wiersema</strong><div style="font-size:0.78rem; color:var(--muted);">Lunch · € 20–30 · Een jaar geleden</div></div>
+    </div>
+    <div class="review-card">
+      <div>
+        <div class="stars">★★★★★</div>
+        <p style="margin-top:0.45rem; font-size:0.9rem;">“Casa Rosita es un referente en la gastronomía tradicional de la Marina Alta, destacando por sus almuerzos y tapas de calidad excepcional.”</p>
+      </div>
+      <div><strong>Rafael Martín Cruz</strong><div style="font-size:0.78rem; color:var(--muted);">Lunch · € 20–30 · Een jaar geleden</div></div>
+    </div>
+    <div class="review-card">
+      <div>
+        <div class="stars">★★★★☆</div>
+        <p style="margin-top:0.45rem; font-size:0.9rem;">“Casa Rosita is een echt volks restaurant. De paella de Ceba (paëlla met ajuin) is echt heeeel lekker.”</p>
+      </div>
+      <div><strong>Guy Rouckhout</strong><div style="font-size:0.78rem; color:var(--muted);">4 jaar geleden</div></div>
+    </div>
+    <div class="review-card">
+      <div>
+        <div class="stars">★★★★★</div>
+        <p style="margin-top:0.45rem; font-size:0.9rem;">“Estupenda comida y súper aconsejable. Todo buenísimo, un tomate espectacular. Los escombros hay que probarlos.”</p>
+      </div>
+      <div><strong>Marcos Torregrosa</strong><div style="font-size:0.78rem; color:var(--muted);">€ 20–30 · Een jaar geleden</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Casa Rosita</h4>
+      <p>Carrer Major / Calle Mayor, 3<br/>03749 Jesús Pobre, Alicante (Spanje)</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Tel: +34 722 33 07 26 / 965 75 64 08<br/>WhatsApp: 636 773 992</p>
+    </div>
+    <div>
+      <h4>Plattegrond &amp; GSM</h4>
+      <p>5 ronde tafels (4p) + 5 barkrukken aan de toog, 1-uurs reservering &amp; live GSM-status.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = "casa_rosita_real_plan_v1";
+  const GSM_COMPAT_KEY = "casa_rosita_gsm_test_v1";
+  const bc = ("BroadcastChannel" in window) ? new BroadcastChannel("casa_rosita_real_plan_channel") : null;
+  const bcCompat = ("BroadcastChannel" in window) ? new BroadcastChannel("casa_rosita_gsm_test_bc") : null;
+
+  const INITIAL_SPOTS = [
+    { id: "T1", name: "Tafel 1", zone: "top", seats: 4, status: "vrij", note: "", until: null },
+    { id: "T2", name: "Tafel 2", zone: "top", seats: 4, status: "vrij", note: "", until: null },
+    { id: "T3", name: "Tafel 3", zone: "top", seats: 4, status: "vrij", note: "", until: null },
+    { id: "T4", name: "Tafel 4", zone: "mid", seats: 4, status: "vrij", note: "", until: null },
+    { id: "T5", name: "Tafel 5", zone: "mid", seats: 4, status: "vrij", note: "", until: null },
+    { id: "B1", name: "Barkruk 1", zone: "bar", seats: 1, status: "vrij", note: "", until: null },
+    { id: "B2", name: "Barkruk 2", zone: "bar", seats: 1, status: "vrij", note: "", until: null },
+    { id: "B3", name: "Barkruk 3", zone: "bar", seats: 1, status: "vrij", note: "", until: null },
+    { id: "B4", name: "Barkruk 4", zone: "bar", seats: 1, status: "vrij", note: "", until: null },
+    { id: "B5", name: "Barkruk 5", zone: "bar", seats: 1, status: "vrij", note: "", until: null }
+  ];
+
+  const FULL_MENU = [
+    {
+      cat: "tapas",
+      heading: "Tapas & Entries",
+      items: [
+        { name: "Escombros", desc: "Baby squid / Petits calmars panés", price: "9.50 / 9,00€" },
+        { name: "Pata de pulpo con pimentón de la Vera y patata", desc: "Octopus with La Vera paprika and potato / Poulpe au paprika La Vera et pomme de terre / Pata de pulpo con muselina de patata a la vera", price: "16.00 / 15,00€" },
+        { name: "Pescaditos", desc: "Little fishes / Petits poissons", price: "8.50 / 8,00€" },
+        { name: "Mejillones", desc: "Mussels", price: "8,00€" },
+        { name: "Cucurucho de langostino con salsa Thai", desc: "Shrimp cone with Thai sauce / Cornet de crevettes à la sauce Thaï", price: "6.00" },
+        { name: "Piruletas de queso", desc: "Cheese lollipops / Sucettes au fromage", price: "5.00" },
+        { name: "Bravas caseras", desc: "Homemade spicy potatoes / Pommes de terre maison épicées", price: "5.00 / 4,50€" },
+        { name: "Croquetas de bacalao o jamón", desc: "Cod or ham croquettes / Croquettes de morue ou jambon", price: "9.00 / 6,00€" },
+        { name: "Embutido de Ca Curro", desc: "Sausage / Saucisse", price: "7.00 (1/2) - 14.00 / 26,00€ - 12,00€" },
+        { name: "Cocas de maíz (atún, huevo y anchoa)", desc: "Corn 'cocas' (tuna, egg and anchovy) / 'Cocas' de maïs (thon, oeuf et anchois)", price: "3.00" },
+        { name: "Cocas de verdura (pisto, espinacas, cebolla)", desc: "Vegetable 'cocas' (ratatouille, spinach, onion) / 'Cocas' de légumes / Coca de verdura", price: "2.50 / 2,00€" },
+        { name: "Verduras a la plancha", desc: "Grilled vegetables / Légumes grillés", price: "6.00 (1/2) 12.00 / 125,00€ 10,00€" },
+        { name: "Alcachofas a la plancha (temporada)", desc: "Grilled artichokes / Artichauts grillés", price: "8.00" },
+        { name: "Pimientos del Padrón", desc: "Padrón peppers / Padrón poivrons", price: "6.00" },
+        { name: "Champiñones / Champiñones plancha", desc: "Mushrooms / Champignons", price: "6.00 / 5,00€" },
+        { name: "Croquetas de mijo y tofu con toque de curry", desc: "Millet and tofu croquettes with a touch of curry / Croquettes au mil et au tofu avec une touche de curry", price: "9.00 / 6,00€" },
+        { name: "Bacalao y mojama con fondo de tomate", desc: "Cod and 'mojama' with tomato bottom / Morue et 'mojama' / Mojama y bacalao con fondo de tomate", price: "14.00 / 10,00€" },
+        { name: '"Capellà" con tomate seco', desc: "'Capellà' with dry tomato / Capella con aceite de oliva y tomate seco", price: "7.00 / 6,50€" },
+        { name: "Anchoas", desc: "Anchovies / Anchois (unidad)", price: "2.50 und. / 2,00€ unidad" },
+        { name: '"Ceba torrà amb anxoves"', desc: "Roasted Onion with Anchovies / Oignons grillés aux anchois", price: "8.00" },
+        { name: "Figatells", desc: "Figatells (traditional selection of minced meats) / Figatell (unidad)", price: "2.50" },
+        { name: "Hígado de ternera a la plancha / Hígado a la plancha", desc: "Grilled veal liver / Foie de veau grillé", price: "8.50 / 8,00€" },
+        { name: "Pelota de puchero", desc: "'Puchero' meat balls / Boulettes de viande de 'puchero'", price: "4.00 / 3,00€" },
+        { name: "Sangre con cebolla", desc: "Blood with onion / Sang avec oignon", price: "5.00 / 4,50€" },
+        { name: "Lomo con tomate", desc: "Loin with tomato / Longe à la tomate", price: "6.00 / 5,50€" },
+        { name: "Huevos rotos", desc: "Choped fried eggs / Oeufs cassés", price: "9.00 / 8,50€" },
+        { name: 'Pan y "allioli"', desc: "Bread and 'allioli' / Pain et 'allioli'", price: "1.70" }
+      ]
+    },
+    {
+      cat: "ensaladas",
+      heading: "Ensaladas (Salads / Salades)",
+      items: [
+        { name: "Tomates de la huerta", desc: "Orchard tomatoes / Tomates du jardin", price: "10.00 / 8,00€" },
+        { name: "Ensalada de la casa", desc: "Homemade salad / Salade maison", price: "10.00 / 8,50€" },
+        { name: "Ensalada con nueces y queso de cabra", desc: "Salad with walnuts and goat cheese / Salade aux noix et au fromage de chèvre", price: "11.00 / 9,50€" },
+        { name: "Encisam (tomate, cebolla y atún) / Ensalada de encisam", desc: "Tomato, onion and tuna / Tomate, oignon et thon", price: "10.00 / 7,50€" }
+      ]
+    },
+    {
+      cat: "carnes_pescados",
+      heading: "Carnes a la Parrilla, Pescados a la Plancha & Meer",
+      items: [
+        { name: "Chuletas de cordero", desc: "Lamb chops / Côtelettes d'agneau", price: "15.00 / 10€" },
+        { name: "Pollo con salsa de setas", desc: "Chicken with mushroom sauce / Poulet à la sauce aux champignons", price: "11.00 / 9,50€" },
+        { name: "Entrecot", desc: "Steak / Entrecôte", price: "19.00 / 17€" },
+        { name: "Secreto con salsa de ciruela", desc: "Pork with plum sauce / Porc à la sauce aux prunes", price: "14.00 / 13€" },
+        { name: "Hamburguesa de buey Angus", desc: "Angus beef burger / Burger de boeuf Angus", price: "12.00 / 9,00€" },
+        { name: "Sepia", desc: "Cuttlefish / Sépia (Grilled fish)", price: "13.50 / 13€" },
+        { name: "Pescado del día (preguntar) / Corvina", desc: "Fish of the day (ask) / Poisson du jour (demander)", price: "16€" },
+        { name: "Hamburguesa con patatas", desc: "Burger with potatoes / Hamburger aux pommes de terre", price: "8.00" },
+        { name: "Sandwich con patatas", desc: "Sandwich with potatoes / Sandwich aux pommes de terre", price: "6.00" },
+        { name: "Pizza", desc: "Pizza", price: "10.00" },
+        { name: "Puchero", desc: "Traditional stew / Ragoût traditionnel", price: "19.00" }
+      ]
+    },
+    {
+      cat: "arroz_paella",
+      heading: "Arroces y Paellas (por encargo / on request / sur demande)",
+      items: [
+        { name: "Paella de cebolla, nuestra especialidad", desc: "Onion paella, our specialty / Paella à l'oignon, notre spécialité", price: "14.00" },
+        { name: "Paella mixta", desc: "Mixed paella / Paella mixte", price: "14.00" },
+        { name: "Paella de verduras", desc: "Vegetable paella / Paella aux légumes", price: "13.00" },
+        { name: "Arroz al horno", desc: "Baked rice / Riz au four", price: "14.00" },
+        { name: "Arrós amb fesols i naps", desc: "Rice with beans and turnip / Riz aux haricots et au navet", price: "14.00" }
+      ]
+    },
+    {
+      cat: "peques",
+      heading: "Para los Más Peques (Kids Special / Spécial Enfants)",
+      items: [
+        { name: "Nuggets de pollo con patatas", desc: "Chicken nuggets with potatoes / Nuggets de poulet aux pommes de terre", price: "7.00" },
+        { name: "Salchichas con patatas", desc: "Sausages with potatoes / Saucisses aux pommes de terre", price: "7.00" },
+        { name: "Huevos fritos con patatas", desc: "Fried eggs with potatoes / Oeufs sur le plat avec pommes de terre", price: "7.00" }
+      ]
+    },
+    {
+      cat: "postres",
+      heading: "Postres — Tartas Caseras, Helados & Fruta de Temporada",
+      items: [
+        { name: "Tarta De Chocolate", desc: "Tarta casera", price: "€ 4,00" },
+        { name: "Flan De Casalla", desc: "Tarta casera / Flan", price: "€ 4,00" },
+        { name: "Flan De Huevo", desc: "Tarta casera / Flan", price: "€ 4,00" },
+        { name: "Natillas Con Galletas", desc: "Tarta casera", price: "€ 4,00" },
+        { name: "Flan De Café", desc: "Tarta casera / Flan", price: "€ 4,00" },
+        { name: "Hojaldre Con Helado Y Chocolate Caliente", desc: "Tarta casera", price: "€ 6,80" },
+        { name: "Tarta De Manzana Con Helado", desc: "Tarta casera", price: "€ 5,00" },
+        { name: "Tarta De Platano", desc: "Tarta casera", price: "€ 4,00" },
+        { name: "Tarta De La Abuela", desc: "Tarta casera", price: "€ 5,00" },
+        { name: "Tarta De Queso", desc: "Tarta casera", price: "€ 5,00" },
+        { name: "Tarta De Horchata", desc: "Tarta casera", price: "€ 5,00" },
+        { name: "Vainilla", desc: "Helados", price: "€ 5,00" },
+        { name: "Chocolate", desc: "Helados", price: "€ 5,00" },
+        { name: "Turrón", desc: "Helados", price: "€ 5,00" },
+        { name: "Leche Merengada", desc: "Helados", price: "€ 5,00" },
+        { name: "Tarta Carolina", desc: "Helados", price: "€ 3,00" },
+        { name: "Corte De Tres Sabores", desc: "Helados", price: "€ 3,00" },
+        { name: "Corte De Turrón", desc: "Helados", price: "€ 3,00" },
+        { name: "Tarta De Whisy", desc: "Helados", price: "€ 6,00" },
+        { name: "Naranja Con Canela", desc: "Fruta de temporada", price: "€ 4,00" },
+        { name: "Kiwi", desc: "Fruta de temporada", price: "€ 3,00" },
+        { name: "Melocoton Y Piña En Almibar", desc: "Fruta de temporada", price: "€ 4,00" }
+      ]
+    }
+  ];
+
+  const PHOTO_ITEMS = [
+    {
+      title: "Paella de Cebolla & Arroces",
+      sub: "Paella en pan met uien & streekingrediënten",
+      bg: "#f7e6c4",
+      svg: `<svg width="150" height="115" viewBox="0 0 150 115">
+        <ellipse cx="75" cy="60" rx="58" ry="38" fill="#544e48"/>
+        <ellipse cx="75" cy="60" rx="50" ry="32" fill="#e5a928"/>
+        <circle cx="52" cy="54" r="6" fill="#b84a27"/><circle cx="76" cy="48" r="5" fill="#4f6239"/>
+        <circle cx="96" cy="60" r="6" fill="#b84a27"/><circle cx="65" cy="70" r="5" fill="#4f6239"/>
+        <circle cx="88" cy="72" r="5" fill="#d97706"/>
+      </svg>`
+    },
+    {
+      title: "Cocas de Maíz & Verdura",
+      sub: "Cocas met tonijn, ei, ansjovis, groenten & pisto",
+      bg: "#eef3e6",
+      svg: `<svg width="150" height="115" viewBox="0 0 150 115">
+        <circle cx="48" cy="48" r="24" fill="#ecd08a" stroke="#a67c37" stroke-width="2"/>
+        <circle cx="48" cy="48" r="15" fill="#c97a63"/>
+        <circle cx="100" cy="48" r="24" fill="#ecd08a" stroke="#a67c37" stroke-width="2"/>
+        <circle cx="100" cy="48" r="15" fill="#4f6239"/>
+        <circle cx="75" cy="82" r="22" fill="#ecd08a" stroke="#a67c37" stroke-width="2"/>
+        <circle cx="75" cy="82" r="14" fill="#e08b2d"/>
+      </svg>`
+    },
+    {
+      title: "Escombros & Tapas",
+      sub: "Krokante calamares/escombros met citroen",
+      bg: "#faece4",
+      svg: `<svg width="150" height="115" viewBox="0 0 150 115">
+        <ellipse cx="75" cy="62" rx="54" ry="33" fill="#ffffff" stroke="#d5c7b4" stroke-width="2"/>
+        <circle cx="55" cy="56" r="10" fill="none" stroke="#d4842a" stroke-width="6"/>
+        <circle cx="78" cy="52" r="10" fill="none" stroke="#d4842a" stroke-width="6"/>
+        <circle cx="67" cy="70" r="10" fill="none" stroke="#d4842a" stroke-width="6"/>
+        <polygon points="102,68 118,60 112,78" fill="#f5d547"/>
+      </svg>`
+    },
+    {
+      title: "Flan & Hojaldre Casero",
+      sub: "Huisgemaakte flans en bladerdeeg met chocolade",
+      bg: "#f7ece4",
+      svg: `<svg width="150" height="115" viewBox="0 0 150 115">
+        <ellipse cx="75" cy="65" rx="52" ry="30" fill="#ffffff" stroke="#d5c7b4" stroke-width="2"/>
+        <rect x="48" y="42" width="54" height="34" rx="10" fill="#b86b28" stroke="#6e3b10" stroke-width="2"/>
+        <path d="M48 52 Q75 62 102 52" fill="none" stroke="#592907" stroke-width="3"/>
+      </svg>`
+    }
+  ];
+
+  let spots = loadSpots();
+  let selectedSpotId = spots[0].id;
+  let currentMenuCat = "all";
+
+  function loadSpots() {
+    for (const k of [STORAGE_KEY, GSM_COMPAT_KEY]) {
+      try {
+        const raw = localStorage.getItem(k);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === 10) return parsed;
+        }
+      } catch (e) {}
+    }
+    return JSON.parse(JSON.stringify(INITIAL_SPOTS));
+  }
+
+  function expireOldReservations() {
+    const now = Date.now();
+    let changed = false;
+    spots.forEach(s => {
+      if (s.status === "gereserveerd" && s.until && now >= s.until) {
+        s.status = "vrij";
+        s.note = "";
+        s.until = null;
+        changed = true;
+      }
+    });
+    if (changed) saveSpots(true, false);
+  }
+
+  function saveSpots(broadcast = true, rerender = true) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(spots));
+      localStorage.setItem(GSM_COMPAT_KEY, JSON.stringify(spots));
+    } catch (e) {}
+    if (broadcast && bc) {
+      bc.postMessage({ type: "spots_update", spots, ts: Date.now() });
+    }
+    if (broadcast && bcCompat) {
+      bcCompat.postMessage({ type: "update", spots, ts: Date.now() });
+    }
+    if (rerender) renderFloorAndControls();
+    if (typeof window.__casaRositaPushFirebase === "function") window.__casaRositaPushFirebase(spots);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._tTimer);
+    window._tTimer = setTimeout(() => t.classList.remove("show"), 2500);
+  }
+
+  function selectSpot(id) {
+    selectedSpotId = id;
+    const s = spots.find(x => x.id === id);
+    if (s) {
+      document.getElementById("gsmSelect").value = id;
+      document.getElementById("gsmNoteInput").value = s.note || "";
+      if (s.status === "vrij") {
+        document.getElementById("guestReserveSelect").value = id;
+      }
+    }
+    renderFloorAndControls();
+  }
+
+  function reserveForOneHour() {
+    const spotId = document.getElementById("guestReserveSelect").value;
+    const gName = document.getElementById("guestNameInput").value.trim() || "Gast (1u)";
+    const spot = spots.find(x => x.id === spotId);
+    if (!spot) return;
+    if (spot.status !== "vrij") {
+      showToast(`${spot.name} is momenteel niet vrij.`);
+      return;
+    }
+    const endTime = Date.now() + 60 * 60 * 1000;
+    const endStr = new Date(endTime).toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit" });
+    spot.status = "gereserveerd";
+    spot.until = endTime;
+    spot.note = `${gName} · tot ${endStr}`;
+    selectedSpotId = spot.id;
+    document.getElementById("guestNameInput").value = "";
+    saveSpots(true, true);
+    showToast(`${spot.name} gereserveerd tot ${endStr}`);
+  }
+
+  function ownerSetStatus(newStatus) {
+    const spot = spots.find(x => x.id === selectedSpotId);
+    if (!spot) return;
+    const noteVal = document.getElementById("gsmNoteInput").value.trim();
+    spot.status = newStatus;
+    if (newStatus === "vrij") {
+      spot.note = "";
+      spot.until = null;
+    } else if (newStatus === "gereserveerd") {
+      if (!spot.until) spot.until = Date.now() + 60 * 60 * 1000;
+      const endStr = new Date(spot.until).toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit" });
+      spot.note = noteVal ? `${noteVal} · tot ${endStr}` : `Gereserveerd · tot ${endStr}`;
+    } else {
+      spot.until = null;
+      spot.note = noteVal || "Bezet";
+    }
+    saveSpots(true, true);
+    showToast(`${spot.name} → ${newStatus.toUpperCase()}`);
+  }
+
+  function resetAllFree() {
+    spots = INITIAL_SPOTS.map(s => ({ ...s, status: "vrij", note: "", until: null }));
+    saveSpots(true, true);
+    showToast("Alle tafels en barkrukken staan op Vrij");
+  }
+
+  function renderRoundTable(s) {
+    const selClass = s.id === selectedSpotId ? "selected-ring" : "";
+    const statusLabel = s.status === "vrij" ? "Vrij" : (s.status === "gereserveerd" ? "Geres." : "Bezet");
+    return `
+      <div class="round-table-node st-${s.status} ${selClass}" onclick="selectSpot('${s.id}')" title="${s.name} (${s.seats}p) — ${s.status}">
+        <span class="r-chair c-tl"></span>
+        <span class="r-chair c-tr"></span>
+        <span class="r-chair c-bl"></span>
+        <span class="r-chair c-br"></span>
+        <div class="r-table-disc">
+          <span>${s.name}</span>
+          <small style="font-size:0.62rem;">${statusLabel}</small>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderFloorAndControls() {
+    const vrij = spots.filter(s => s.status === "vrij").length;
+    const res = spots.filter(s => s.status === "gereserveerd").length;
+    const bez = spots.filter(s => s.status === "bezet").length;
+
+    document.getElementById("liveSummaryChips").innerHTML = `
+      <span class="chip chip-vrij">Vrij (groen): ${vrij}</span>
+      <span class="chip chip-gereserveerd">Gereserveerd (rood · streep door): ${res}</span>
+      <span class="chip chip-bezet">Bezet (geel/amber): ${bez}</span>
+    `;
+
+    const topRow = spots.filter(s => s.zone === "top").map(renderRoundTable).join("");
+    const midRow = spots.filter(s => s.zone === "mid").map(renderRoundTable).join("");
+    document.getElementById("diningTablesZone").innerHTML = `
+      <div class="tables-row">${topRow}</div>
+      <div class="tables-row" style="justify-content:space-evenly;">${midRow}</div>
+    `;
+
+    const barHtml = spots.filter(s => s.zone === "bar").map(b => {
+      const selClass = b.id === selectedSpotId ? "selected-ring" : "";
+      const lbl = b.status === "vrij" ? "Vrij" : (b.status === "gereserveerd" ? "Geres." : "Bezet");
+      return `
+        <button type="button" class="bar-stool-btn st-${b.status} ${selClass}" onclick="selectSpot('${b.id}')" title="${b.name} — ${b.status}">
+          <span>${b.id}</span>
+          <small style="font-size:0.6rem; position:relative; z-index:2;">${lbl}</small>
+        </button>
+      `;
+    }).join("");
+    document.getElementById("barStoolsZone").innerHTML = barHtml;
+
+    const freeSpots = spots.filter(s => s.status === "vrij");
+    const guestSel = document.getElementById("guestReserveSelect");
+    if (freeSpots.length === 0) {
+      guestSel.innerHTML = `<option value="">Geen vrije plekken op dit moment</option>`;
+    } else {
+      const prevVal = guestSel.value;
+      guestSel.innerHTML = freeSpots.map(s => `<option value="${s.id}">${s.name} (${s.seats} ${s.seats === 1 ? "stoel" : "stoelen"}) — Vrij</option>`).join("");
+      if (freeSpots.some(s => s.id === prevVal)) guestSel.value = prevVal;
+    }
+
+    const gsmSel = document.getElementById("gsmSelect");
+    gsmSel.innerHTML = spots.map(s => `<option value="${s.id}" ${s.id === selectedSpotId ? "selected" : ""}>${s.name} — ${s.status.toUpperCase()}</option>`).join("");
+
+    document.getElementById("gsmSpotList").innerHTML = spots.map(s => {
+      const badgeClass = s.status === "vrij" ? "chip-vrij" : (s.status === "gereserveerd" ? "chip-gereserveerd" : "chip-bezet");
+      const textDecor = s.status === "gereserveerd" ? "text-decoration:line-through; color:#9e1919;" : "";
+      return `
+        <div class="gsm-item" onclick="selectSpot('${s.id}')" style="cursor:pointer;">
+          <div>
+            <strong style="${textDecor}">${s.name}</strong> <span style="color:var(--muted);">(${s.seats}p)</span>
+            ${s.note ? `<div style="font-size:0.74rem; color:var(--muted);">${s.note}</div>` : ""}
+          </div>
+          <span class="chip ${badgeClass}" style="padding:0.18rem 0.5rem; font-size:0.7rem;">${s.status}</span>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderMenu() {
+    const groups = currentMenuCat === "all" ? FULL_MENU : FULL_MENU.filter(g => g.cat === currentMenuCat);
+    document.getElementById("fullMenuOutput").innerHTML = groups.map(g => `
+      <div class="menu-group">
+        <h3>${g.heading}</h3>
+        <div class="dish-grid">
+          ${g.items.map(it => `
+            <div class="dish-card">
+              <div>
+                <div class="dish-name">${it.name}</div>
+                <div class="dish-desc">${it.desc}</div>
+              </div>
+              <div class="dish-price">${it.price}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function setMenuFilter(cat, btn) {
+    currentMenuCat = cat;
+    document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    renderMenu();
+  }
+
+  function renderGallery() {
+    document.getElementById("photoGalleryGrid").innerHTML = PHOTO_ITEMS.map(p => `
+      <div class="gallery-card">
+        <div class="gallery-visual" style="background:${p.bg};">${p.svg}</div>
+        <div class="gallery-body">
+          <strong>${p.title}</strong>
+          <span>${p.sub}</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function handleExternalSpots(nextSpots) {
+    if (!Array.isArray(nextSpots) || nextSpots.length !== 10) return;
+    spots = nextSpots;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(spots));
+      localStorage.setItem(GSM_COMPAT_KEY, JSON.stringify(spots));
+    } catch (e) {}
+    renderFloorAndControls();
+    showToast("Live plattegrond bijgewerkt via GSM");
+  }
+
+  if (bc) {
+    bc.onmessage = (ev) => {
+      if (ev.data && ev.data.type === "spots_update") handleExternalSpots(ev.data.spots);
+    };
+  }
+  if (bcCompat) {
+    bcCompat.onmessage = (ev) => {
+      if (ev.data && ev.data.type === "update") handleExternalSpots(ev.data.spots);
+    };
+  }
+
+  window.addEventListener("storage", (ev) => {
+    if (ev.key === STORAGE_KEY || ev.key === GSM_COMPAT_KEY) {
+      spots = loadSpots();
+      renderFloorAndControls();
+    }
+  });
+
+  setInterval(expireOldReservations, 30000);
+  expireOldReservations();
+  renderFloorAndControls();
+  renderMenu();
+  renderGallery();
+
+  window.__casaRositaApplyRemoteSpots = function (remoteSpots) {
+    if (!Array.isArray(remoteSpots) || remoteSpots.length !== 10) return;
+    const serialized = JSON.stringify(remoteSpots);
+    if (serialized === JSON.stringify(spots)) return;
+    spots = remoteSpots;
+    try {
+      localStorage.setItem(STORAGE_KEY, serialized);
+      localStorage.setItem(GSM_COMPAT_KEY, serialized);
+    } catch (e) {}
+    expireOldReservations();
+    renderFloorAndControls();
+    const statusEl = document.getElementById("_unusedStatus");
+    if (statusEl) statusEl.textContent = "Live verbonden met Firebase";
+    const timeEl = document.getElementById("_unusedTime");
+    if (timeEl) {
+      const nowStr = new Date().toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      timeEl.textContent = `Live update ontvangen om ${nowStr}`;
+    }
+  };
+</script>
+  <!-- === FIREBASE REALTIME DATABASE KOPPELING === -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // VERVANG HIERONDER ALLEEN "JOUW_FIREBASE_URL_HIER" DOOR JOUW EIGEN DATABASE-URL
+    // Voorbeeld: "https://casa-rosita-default-rtdb.europe-west1.firebasedatabase.app"
+    const FIREBASE_DATABASE_URL = "https://casa-rosita-default-rtdb.europe-west1.firebasedatabase.app/";
+
+    const isFirebaseConfigured =
+      typeof FIREBASE_DATABASE_URL === "string" &&
+      FIREBASE_DATABASE_URL.startsWith("https://") &&
+      !FIREBASE_DATABASE_URL.includes("JOUW_FIREBASE_URL_HIER");
+
+    if (isFirebaseConfigured) {
+      const app = initializeApp({ databaseURL: FIREBASE_DATABASE_URL.replace(/\/+$/, "") });
+      const db = getDatabase(app);
+      const spotsRef = ref(db, "casa_rosita/spots");
+
+      window.__casaRositaPushFirebase = function (nextSpots) {
+        if (!Array.isArray(nextSpots) || nextSpots.length !== 10) return;
+        set(spotsRef, nextSpots).catch(() => {});
+      };
+
+      onValue(spotsRef, (snapshot) => {
+        const val = snapshot.val();
+        if (Array.isArray(val) && val.length === 10 && typeof window.__casaRositaApplyRemoteSpots === "function") {
+          window.__casaRositaApplyRemoteSpots(val);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Casa Rosita — Eigenaar GSM (Live Seintje naar Website)</title>
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --card: #ffffff;
+      --ink: #221a15;
+      --muted: #66574d;
+      --rose: #b54895;
+      --border: #e3d6c4;
+      --vrij-bg: #e5f7eb;
+      --vrij-border: #25855a;
+      --vrij-text: #155738;
+      --res-bg: #fde8e8;
+      --res-border: #c53030;
+      --res-text: #9b1c1c;
+      --bez-bg: #fef3c7;
+      --bez-border: #d97706;
+      --bez-text: #92400e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 4rem;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: #231b15;
+      color: #fff;
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .brand { font-weight: 800; font-size: 0.98rem; }
+    .brand span { color: #f5a9dc; }
+    .view-tabs {
+      display: flex;
+      background: rgba(255,255,255,0.14);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .v-tab {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v-tab.active { background: var(--rose); }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0.85rem; }
+
+    .sync-banner {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+    .dot-live {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #25855a;
+      margin-right: 0.35rem;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .s-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.55rem;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .s-box strong { display: block; font-size: 1.15rem; }
+
+    .plan-box {
+      background: var(--card);
+      border: 2px solid #2b2623;
+      border-radius: 16px;
+      padding: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 0.7rem;
+    }
+    .spot {
+      border-radius: 14px;
+      border: 2px solid #ccc;
+      padding: 0.6rem 0.35rem;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .spot.selected { outline: 3px solid var(--rose); outline-offset: 2px; }
+
+    .st-vrij { background: var(--vrij-bg); border-color: var(--vrij-border); color: var(--vrij-text); }
+    .st-gereserveerd { background: var(--res-bg); border-color: var(--res-border); color: var(--res-text); }
+    .st-bezet { background: var(--bez-bg); border-color: var(--bez-border); color: var(--bez-text); }
+
+    .st-gereserveerd::after {
+      content: "";
+      position: absolute;
+      width: 145%;
+      height: 3px;
+      background: var(--res-border);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+    .st-gereserveerd .sp-name {
+      text-decoration: line-through;
+      text-decoration-thickness: 2.5px;
+      position: relative;
+      z-index: 2;
+    }
+    .sp-name { font-weight: 800; font-size: 0.9rem; }
+    .sp-st { font-size: 0.68rem; font-weight: 700; margin-top: 0.12rem; position: relative; z-index: 2; }
+    .sp-note { font-size: 0.65rem; font-weight: 700; margin-top: 0.1rem; position: relative; z-index: 2; max-width: 95%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .bar-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.38rem;
+      padding-top: 0.55rem;
+      border-top: 2px dashed var(--border);
+    }
+    .bar-spot { min-height: 56px; border-radius: 10px; padding: 0.3rem 0.15rem; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.95rem;
+      margin-bottom: 0.85rem;
+    }
+    .card h2 { font-size: 1rem; color: var(--rose); margin-bottom: 0.3rem; }
+    .card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.65rem; }
+
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 0.25rem; }
+    input, select {
+      width: 100%;
+      padding: 0.58rem 0.72rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+      background: #fff;
+    }
+
+    .btn-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 0.68rem 0.45rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .b-vrij { background: var(--vrij-bg); color: var(--vrij-text); border: 1.5px solid var(--vrij-border); }
+    .b-res { background: var(--res-bg); color: var(--res-text); border: 1.5px solid var(--res-border); }
+    .b-bez { background: var(--bez-bg); color: var(--bez-text); border: 1.5px solid var(--bez-border); }
+    .b-send { background: var(--rose); color: #fff; width: 100%; margin-top: 0.5rem; }
+    .b-soft { background: #efe7dc; color: var(--ink); width: 100%; margin-top: 0.45rem; }
+
+    .guest-preview-box {
+      border: 2px dashed var(--rose);
+      background: #fdf8fb;
+      border-radius: 14px;
+      padding: 0.8rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #221a15;
+      color: #fff;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      z-index: 200;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">CASA <span>ROSITA</span> · EIGENAAR GSM</div>
+  <div class="view-tabs">
+    <button class="v-tab active" id="btnOwnerTab" onclick="switchTab('owner')">Eigenaar</button>
+    <button class="v-tab" id="btnGuestPreviewTab" onclick="switchTab('guest')">Gastzicht</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="sync-banner">
+    <div><span class="dot-live"></span><strong id="syncStatusText">Klaar om seintje te sturen naar website</strong></div>
+    <div style="font-size:0.74rem; color:var(--muted);" id="lastSignalTime">Nog geen seintje verstuurd</div>
+  </div>
+
+  <!-- TAB 1: EIGENAAR GSM -->
+  <div id="ownerView">
+    <div class="summary" id="ownerSummary"></div>
+
+    <div class="plan-box">
+      <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-weight:800; color:var(--muted); margin-bottom:0.45rem;">
+        <span>PLATTEGROND (5 ROND · 5 TOOG)</span>
+        <span>TIK OM TE KIEZEN</span>
+      </div>
+      <div class="tables-grid" id="ownerTables"></div>
+      <div class="bar-grid" id="ownerBar"></div>
+    </div>
+
+    <div class="card">
+      <h2>Tafel / plek beheren &amp; reserveren</h2>
+      <p>Kies een plek, vul eventueel een naam of reserveringstijd in en zet de status. Elke wijziging stuurt direct een seintje naar de website.</p>
+
+      <label for="spotSelect">Tafel of barkruk</label>
+      <select id="spotSelect" onchange="selectSpot(this.value)"></select>
+
+      <label for="noteInput">Naam / reserveringsnotitie</label>
+      <input type="text" id="noteInput" placeholder="Bijv. Familie Peeters · 19:00" />
+
+      <div class="btn-row-3">
+        <button class="btn b-vrij" onclick="applyStatus('vrij')">Vrij</button>
+        <button class="btn b-res" onclick="applyStatus('gereserveerd')">Gereserveerd</button>
+        <button class="btn b-bez" onclick="applyStatus('bezet')">Bezet</button>
+      </div>
+
+      <button class="btn b-send" onclick="sendSignalToWebsite()">Stuur seintje nu naar website</button>
+      <button class="btn b-soft" onclick="setAllFree()">Alles terug op Vrij zetten</button>
+    </div>
+
+    <div class="card">
+      <h2>Online synchronisatie (optioneel voor meerdere apparaten)</h2>
+      <p>Op hetzelfde toestel/browser werkt het direct live via gedeelde opslag. Voor aparte toestellen via internet kun je hier een JSON-endpoint/webhook URL instellen.</p>
+      <label for="webhookUrl">Online sync URL (optioneel)</label>
+      <input type="url" id="webhookUrl" placeholder="https://voorbeeld.jouwdomein.nl/api/tafels" onchange="saveWebhookUrl(this.value)" />
+    </div>
+  </div>
+
+  <!-- TAB 2: OVERZICHT WAT DE GAST ZIET -->
+  <div id="guestView" style="display:none;">
+    <div class="card guest-preview-box">
+      <h2>Wat de gast op de website ziet</h2>
+      <p>Overzicht van de actuele beschikbaarheid zoals bezoekers die op de website zien (groen = vrij, rood met streep door = gereserveerd, amber = bezet).</p>
+      <div class="summary" id="guestSummary"></div>
+      <div class="plan-box" style="margin-bottom:0;">
+        <div class="tables-grid" id="guestTables"></div>
+        <div class="bar-grid" id="guestBar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // Shared storage keys compatible with casa_rosita_website_3.html and casa_rosita_gsm_systeem.html
+  const MAIN_KEY = "casa_rosita_real_plan_v1";
+  const GSM_KEY = "casa_rosita_gsm_test_v1";
+  const WEBHOOK_KEY = "casa_rosita_online_sync_url";
+
+  const bcMain = ("BroadcastChannel" in window) ? new BroadcastChannel("casa_rosita_real_plan_channel") : null;
+  const bcGsm = ("BroadcastChannel" in window) ? new BroadcastChannel("casa_rosita_gsm_test_bc") : null;
+
+  const INITIAL_SPOTS = [
+    { id: "T1", name: "Tafel 1", zone: "top", kind: "table", seats: 4, status: "vrij", note: "", until: null },
+    { id: "T2", name: "Tafel 2", zone: "top", kind: "table", seats: 4, status: "vrij", note: "", until: null },
+    { id: "T3", name: "Tafel 3", zone: "top", kind: "table", seats: 4, status: "vrij", note: "", until: null },
+    { id: "T4", name: "Tafel 4", zone: "mid", kind: "table", seats: 4, status: "vrij", note: "", until: null },
+    { id: "T5", name: "Tafel 5", zone: "mid", kind: "table", seats: 4, status: "vrij", note: "", until: null },
+    { id: "B1", name: "Barkruk 1", zone: "bar", kind: "bar", seats: 1, status: "vrij", note: "", until: null },
+    { id: "B2", name: "Barkruk 2", zone: "bar", kind: "bar", seats: 1, status: "vrij", note: "", until: null },
+    { id: "B3", name: "Barkruk 3", zone: "bar", kind: "bar", seats: 1, status: "vrij", note: "", until: null },
+    { id: "B4", name: "Barkruk 4", zone: "bar", kind: "bar", seats: 1, status: "vrij", note: "", until: null },
+    { id: "B5", name: "Barkruk 5", zone: "bar", kind: "bar", seats: 1, status: "vrij", note: "", until: null }
+  ];
+
+  let spots = loadInitialSpots();
+  let selectedId = "T1";
+
+  function loadInitialSpots() {
+    for (const k of [MAIN_KEY, GSM_KEY]) {
+      try {
+        const raw = localStorage.getItem(k);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length === 10) return arr;
+        }
+      } catch (e) {}
+    }
+    return JSON.parse(JSON.stringify(INITIAL_SPOTS));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._t);
+    window._t = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function switchTab(tab) {
+    document.getElementById("btnOwnerTab").classList.toggle("active", tab === "owner");
+    document.getElementById("btnGuestPreviewTab").classList.toggle("active", tab === "guest");
+    document.getElementById("ownerView").style.display = tab === "owner" ? "block" : "none";
+    document.getElementById("guestView").style.display = tab === "guest" ? "block" : "none";
+  }
+
+  function selectSpot(id) {
+    selectedId = id;
+    const s = spots.find(x => x.id === id);
+    if (s) {
+      document.getElementById("spotSelect").value = id;
+      document.getElementById("noteInput").value = s.note || "";
+    }
+    renderAll();
+  }
+
+  function applyStatus(status) {
+    const s = spots.find(x => x.id === selectedId);
+    if (!s) return;
+    const note = document.getElementById("noteInput").value.trim();
+    s.status = status;
+    if (status === "vrij") {
+      s.note = "";
+      s.until = null;
+    } else if (status === "gereserveerd") {
+      if (!s.until || s.until <= Date.now()) s.until = Date.now() + 60 * 60 * 1000;
+      s.note = note || "Gereserveerd";
+    } else {
+      s.until = null;
+      s.note = note || "Bezet";
+    }
+    sendSignalToWebsite(`${s.name} → ${status.toUpperCase()}`);
+  }
+
+  function sendSignalToWebsite(customMsg) {
+    try {
+      localStorage.setItem(MAIN_KEY, JSON.stringify(spots));
+      localStorage.setItem(GSM_KEY, JSON.stringify(spots));
+    } catch (e) {}
+
+    if (bcMain) bcMain.postMessage({ type: "spots_update", spots, ts: Date.now() });
+    if (bcGsm) bcGsm.postMessage({ type: "update", spots, ts: Date.now() });
+    if (typeof window.__casaRositaPushFirebase === "function") window.__casaRositaPushFirebase(spots);
+
+    const url = localStorage.getItem(WEBHOOK_KEY);
+    if (url) {
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ restaurant: "Casa Rosita", updatedAt: new Date().toISOString(), spots })
+      }).catch(() => {});
+    }
+
+    const nowStr = new Date().toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    document.getElementById("lastSignalTime").textContent = `Seintje verstuurd om ${nowStr}`;
+    document.getElementById("syncStatusText").textContent = "Live gesynchroniseerd met website";
+    renderAll();
+    showToast(customMsg || "Seintje verstuurd naar website");
+  }
+
+  function setAllFree() {
+    spots = JSON.parse(JSON.stringify(INITIAL_SPOTS));
+    sendSignalToWebsite("Alle plekken op Vrij gezet");
+  }
+
+  function saveWebhookUrl(val) {
+    try { localStorage.setItem(WEBHOOK_KEY, (val || "").trim()); } catch (e) {}
+    showToast("Online sync URL opgeslagen");
+  }
+
+  function spotCardHtml(s, isBar, clickable) {
+    const stText = s.status === "vrij" ? "Vrij" : (s.status === "gereserveerd" ? "Gereserveerd" : "Bezet");
+    const cls = isBar ? `spot bar-spot st-${s.status} ${clickable && s.id === selectedId ? "selected" : ""}` : `spot st-${s.status} ${clickable && s.id === selectedId ? "selected" : ""}`;
+    const clickAttr = clickable ? `onclick="selectSpot('${s.id}')"` : "";
+    return `
+      <div class="${cls}" ${clickAttr}>
+        <div class="sp-name" style="${isBar ? "font-size:0.76rem;" : ""}">${s.id}</div>
+        <div class="sp-st" style="${isBar ? "font-size:0.6rem;" : ""}">${stText}</div>
+        ${!isBar && s.note ? `<div class="sp-note">${s.note}</div>` : ""}
+      </div>
+    `;
+  }
+
+  function summaryHtml(vrij, res, bez) {
+    return `
+      <div class="s-box" style="background:var(--vrij-bg); border-color:var(--vrij-border); color:var(--vrij-text);"><strong>${vrij}</strong>Vrij</div>
+      <div class="s-box" style="background:var(--res-bg); border-color:var(--res-border); color:var(--res-text);"><strong>${res}</strong>Gereserveerd</div>
+      <div class="s-box" style="background:var(--bez-bg); border-color:var(--bez-border); color:var(--bez-text);"><strong>${bez}</strong>Bezet</div>
+    `;
+  }
+
+  function renderAll() {
+    const vrij = spots.filter(s => s.status === "vrij").length;
+    const res = spots.filter(s => s.status === "gereserveerd").length;
+    const bez = spots.filter(s => s.status === "bezet").length;
+
+    const sum = summaryHtml(vrij, res, bez);
+    document.getElementById("ownerSummary").innerHTML = sum;
+    document.getElementById("guestSummary").innerHTML = sum;
+
+    const allTables = spots.filter(s => s.kind === "table");
+    const allBars = spots.filter(s => s.kind === "bar");
+
+    document.getElementById("ownerTables").innerHTML = allTables.map(s => spotCardHtml(s, false, true)).join("");
+    document.getElementById("ownerBar").innerHTML = allBars.map(b => spotCardHtml(b, true, true)).join("");
+
+    document.getElementById("guestTables").innerHTML = allTables.map(s => spotCardHtml(s, false, false)).join("");
+    document.getElementById("guestBar").innerHTML = allBars.map(b => spotCardHtml(b, true, false)).join("");
+
+    const sel = document.getElementById("spotSelect");
+    sel.innerHTML = spots.map(s => `<option value="${s.id}" ${s.id === selectedId ? "selected" : ""}>${s.name} (${s.status})</option>`).join("");
+  }
+
+  window.addEventListener("storage", (ev) => {
+    if (ev.key === MAIN_KEY || ev.key === GSM_KEY) {
+      spots = loadInitialSpots();
+      renderAll();
+    }
+  });
+
+  try {
+    const savedUrl = localStorage.getItem(WEBHOOK_KEY);
+    if (savedUrl) document.getElementById("webhookUrl").value = savedUrl;
+  } catch (e) {}
+
+  renderAll();
+
+  window.__casaRositaApplyRemoteSpots = function (remoteSpots) {
+    if (!Array.isArray(remoteSpots) || remoteSpots.length !== 10) return;
+    const serialized = JSON.stringify(remoteSpots);
+    if (serialized === JSON.stringify(spots)) return;
+    spots = remoteSpots;
+    try {
+      localStorage.setItem(MAIN_KEY, serialized);
+      localStorage.setItem(GSM_KEY, serialized);
+    } catch (e) {}
+    renderAll();
+    const nowStr = new Date().toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const timeEl = document.getElementById("lastSignalTime");
+    if (timeEl) timeEl.textContent = `Live sync om ${nowStr}`;
+    const stEl = document.getElementById("syncStatusText");
+    if (stEl) stEl.textContent = "Live gesynchroniseerd via Firebase";
+  };
+</script>
+  <!-- === FIREBASE REALTIME DATABASE KOPPELING === -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // VERVANG HIERONDER ALLEEN "JOUW_FIREBASE_URL_HIER" DOOR JOUW EIGEN DATABASE-URL
+    // Voorbeeld: "https://casa-rosita-default-rtdb.europe-west1.firebasedatabase.app"
+    const FIREBASE_DATABASE_URL = "https://casa-rosita-default-rtdb.europe-west1.firebasedatabase.app/";
+
+    const isFirebaseConfigured =
+      typeof FIREBASE_DATABASE_URL === "string" &&
+      FIREBASE_DATABASE_URL.startsWith("https://") &&
+      !FIREBASE_DATABASE_URL.includes("JOUW_FIREBASE_URL_HIER");
+
+    if (isFirebaseConfigured) {
+      const app = initializeApp({ databaseURL: FIREBASE_DATABASE_URL.replace(/\/+$/, "") });
+      const db = getDatabase(app);
+      const spotsRef = ref(db, "casa_rosita/spots");
+
+      window.__casaRositaPushFirebase = function (nextSpots) {
+        if (!Array.isArray(nextSpots) || nextSpots.length !== 10) return;
+        set(spotsRef, nextSpots).catch(() => {});
+      };
+
+      onValue(spotsRef, (snapshot) => {
+        const val = snapshot.val();
+        if (Array.isArray(val) && val.length === 10 && typeof window.__casaRositaApplyRemoteSpots === "function") {
+          window.__casaRositaApplyRemoteSpots(val);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
